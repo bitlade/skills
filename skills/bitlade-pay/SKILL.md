@@ -47,7 +47,7 @@ API `https://api.bitlade.com` · Checkout `https://pay.bitlade.com` · Dashboard
 4. **Webhook endpoint (server)**: raw body → verify → ignore wrong `livemode` → dedupe `event.id` → find order by `data.order_id` (`data.invoice.order_id` for `invoice.late_payment`/`refund.*`) and check the invoice id matches → apply the status table → return 200 fast. Exempt the route from CSRF, auth and JSON body parsers. Bad signature → 400. Unknown type → 200.
 5. **Env**: add `BITLADE_API_KEY`, `BITLADE_WEBHOOK_SECRET` (and the site's public base URL if missing) to `.env.example`; make sure `.env` is git-ignored.
 6. **Verify** (`references/testing.md`): build/typecheck; `node scripts/sign-webhook.mjs <secret> --url <local webhook url>` prints a signed request (expect 200), a tampered one (expect 400) and a replay (expect 200, order paid once). With a test key: create an invoice and `POST /v1/invoices/{id}/simulate {"status":"paid"}`.
-7. **Hand over the manual steps** (you cannot do them): in `app.bitlade.com` add payout wallet(s) and create a test API key; set the webhook URL to the deployed endpoint and copy the webhook secret into `BITLADE_WEBHOOK_SECRET`. Local testing needs a public HTTPS tunnel (cloudflared/ngrok) or the console's "Send test webhook".
+7. **Hand over the manual steps** (you cannot do them): in `app.bitlade.com` add the wallet address(es) where you want to receive payments directly and create a test API key; set the webhook URL to the deployed endpoint and copy the webhook secret into `BITLADE_WEBHOOK_SECRET`. Local testing needs a public HTTPS tunnel (cloudflared/ngrok) or the console's "Send test webhook".
 8. **Go live only when asked** (`references/going-live.md`). Before reporting done, tick `references/checklist.md`.
 
 ## Quick reference
