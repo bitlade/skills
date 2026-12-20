@@ -55,7 +55,7 @@ API `https://api.bitlade.com` · Checkout `https://pay.bitlade.com` · Dashboard
 - Auth `Authorization: Bearer tp_...`. Errors `{"error":{"code","message"}}`.
 - Invoice statuses: `pending, confirming, paid, underpaid, overpaid, expired, canceled`. Quote locked 15 min. `paid` needs the exact crypto amount unless the merchant turned on "Accept small underpayments" (console Settings, max 5%, optional USD cap).
 - Webhook types: `invoice.confirming|paid|underpaid|overpaid|expired|canceled|settled`, `invoice.late_payment`, `refund.requested`, `refund.sent`, `webhook.test`.
-- Assets (`GET /v1/assets` is the live list): `BTC, ETH, BNB, USDT_ETH, USDC_ETH, USDT_BSC, USDC_BSC, ETH_BASE, USDC_BASE, USDT_BASE, ETH_ARB, USDC_ARB, USDT_ARB, ETH_OP, USDC_OP, USDT_OP, POL, USDC_POL, USDT_POL, AVAX, USDC_AVAX, USDT_AVAX, ETH_LINEA, USDC_LINEA, USDT_LINEA, ETH_SCROLL, USDC_SCROLL, USDT_SCROLL, SOL, USDC_SOL, USDT_SOL, LTC` (`assets` restricts the choice; omit for all enabled).
+- Assets (`GET /v1/assets` is the live list): `BTC, ETH, BNB, USDT_ETH, USDC_ETH, USDT_BSC, USDC_BSC, ETH_BASE, USDC_BASE, USDT_BASE, ETH_ARB, USDC_ARB, USDT_ARB, ETH_OP, USDC_OP, USDT_OP, POL, USDC_POL, USDT_POL, AVAX, USDC_AVAX, USDT_AVAX, ETH_SCROLL, USDC_SCROLL, USDT_SCROLL, SOL, USDC_SOL, USDT_SOL, LTC` (`assets` restricts the choice; omit for all enabled).
 - Popup: `<script src="https://pay.bitlade.com/embed.js" defer>` + `Bitlade.open({ invoiceId | url, onPaid, onExpired, onClose })`.
 - Payment link (no code): `https://pay.bitlade.com/l/<slug>`, made in the dashboard.
 
