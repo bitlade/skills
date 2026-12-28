@@ -1,6 +1,6 @@
 # Webhooks
 
-Bitlade POSTs JSON to the URL set in the dashboard (Developers > Webhook):
+Bitlade POSTs JSON to the URL set in the dashboard (Developers > Webhooks):
 ```
 {"id":"evt_...","type":"invoice.paid","created_at":"2026-01-01T12:00:00Z","livemode":false,"data":{ <Invoice> }}
 ```

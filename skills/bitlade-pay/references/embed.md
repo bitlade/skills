@@ -50,3 +50,5 @@ export function PayWithCrypto({ orderId }: { orderId: string }) {
 Vue/Svelte: same idea, load the script once (in `onMounted` / `onMount` or the HTML head) and call `window.Bitlade.open` in the click handler.
 
 Always use `embed.js` rather than a hand-made iframe: it sets the origin handshake and sandbox the checkout needs.
+
+Always load it from `https://pay.bitlade.com/embed.js`. Never copy, self-host, bundle or pin the file (no `integrity` hash): updates and new payment options reach the site only through this address. If the site has a Content-Security-Policy, allow `https://pay.bitlade.com` in `script-src` and `frame-src`.

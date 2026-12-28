@@ -3,7 +3,7 @@ name: bitlade-pay
 description: Integrate Bitlade Pay crypto payments (BTC, ETH, BNB, SOL, LTC, USDT, USDC) into any stack - create invoices server-side, redirect or open the checkout popup (Bitlade.open), verify signed webhooks, map order statuses, test mode and going live. Use when the user wants to accept crypto, add a "Pay with crypto" button or checkout, "integrate Bitlade", or handle Bitlade webhooks - in Next.js, Express/Node, PHP, Laravel, WordPress/WooCommerce, Django, Flask, FastAPI, Rails, Go, .NET, Shopify, static sites, mobile apps or a no-code setup.
 license: MIT
 metadata:
-  version: "2.1.1"
+  version: "2.1.2"
   homepage: https://docs.bitlade.com
 ---
 
@@ -47,7 +47,7 @@ API `https://api.bitlade.com` · Checkout `https://pay.bitlade.com` · Dashboard
 4. **Webhook endpoint (server)**: raw body → verify → ignore wrong `livemode` → dedupe `event.id` → find order by `data.order_id` (`data.invoice.order_id` for `invoice.late_payment`/`refund.*`) and check the invoice id matches → apply the status table → return 200 fast. Exempt the route from CSRF, auth and JSON body parsers. Bad signature → 400. Unknown type → 200.
 5. **Env**: add `BITLADE_API_KEY`, `BITLADE_WEBHOOK_SECRET` (and the site's public base URL if missing) to `.env.example`; make sure `.env` is git-ignored.
 6. **Verify** (`references/testing.md`): build/typecheck; `node scripts/sign-webhook.mjs <secret> --url <local webhook url>` prints a signed request (expect 200), a tampered one (expect 400) and a replay (expect 200, order paid once). With a test key: create an invoice and `POST /v1/invoices/{id}/simulate {"status":"paid"}`.
-7. **Hand over the manual steps** (you cannot do them): in `app.bitlade.com` add the wallet address(es) where you want to receive payments directly and create a test API key; set the webhook URL to the deployed endpoint and copy the webhook secret into `BITLADE_WEBHOOK_SECRET`. Local testing needs a public HTTPS tunnel (cloudflared/ngrok) or the console's "Send test webhook".
+7. **Hand over the manual steps** (you cannot do them): in `app.bitlade.com` add payout wallet(s) and create a test API key; set the webhook URL to the deployed endpoint and copy the webhook secret into `BITLADE_WEBHOOK_SECRET`. Local testing needs a public HTTPS tunnel (cloudflared/ngrok) or the console's "Send test webhook".
 8. **Go live only when asked** (`references/going-live.md`). Before reporting done, tick `references/checklist.md`.
 
 ## Quick reference
@@ -56,7 +56,7 @@ API `https://api.bitlade.com` · Checkout `https://pay.bitlade.com` · Dashboard
 - Invoice statuses: `pending, confirming, paid, underpaid, overpaid, expired, canceled`. Quote locked 15 min. `paid` needs the exact crypto amount unless the merchant turned on "Accept small underpayments" (console Settings, max 5%, optional USD cap).
 - Webhook types: `invoice.confirming|paid|underpaid|overpaid|expired|canceled|settled`, `invoice.late_payment`, `refund.requested`, `refund.sent`, `webhook.test`.
 - Assets (`GET /v1/assets` is the live list): `BTC, ETH, BNB, USDT_ETH, USDC_ETH, USDT_BSC, USDC_BSC, ETH_BASE, USDC_BASE, USDT_BASE, ETH_ARB, USDC_ARB, USDT_ARB, POL, USDC_POL, USDT_POL, SOL, USDC_SOL, USDT_SOL, LTC` (`assets` restricts the choice; omit for all enabled).
-- Popup: `<script src="https://pay.bitlade.com/embed.js" defer>` + `Bitlade.open({ invoiceId | url, onPaid, onExpired, onClose })`.
+- Popup: `<script src="https://pay.bitlade.com/embed.js" defer>` + `Bitlade.open({ invoiceId | url, onPaid, onExpired, onClose })`. Always load it from our address; never copy, self-host or pin the file.
 - Payment link (no code): `https://pay.bitlade.com/l/<slug>`, made in the dashboard.
 
 References: `http-api.md`, `webhooks.md`, `embed.md`, `payment-links.md`, `testing.md`, `going-live.md`, `checklist.md`, `stacks/*.md`. Script: `scripts/sign-webhook.mjs`.

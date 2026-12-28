@@ -3,7 +3,7 @@
 ## WooCommerce: use the plugin (no code)
 1. Get the Bitlade Pay WooCommerce plugin zip (see `https://docs.bitlade.com/plugins`), upload it in **Plugins > Add New > Upload Plugin**, activate.
 2. **WooCommerce > Settings > Payments > Bitlade Pay**: enable; paste the test and live API keys; tick **Test mode** while trying it.
-3. In the Bitlade dashboard (Developers > Webhook) set the URL to `https://YOURSITE/wp-json/bitlade-pay/v1/webhook` and copy the webhook secret into the plugin's **Webhook secret** field.
+3. In the Bitlade dashboard (Developers > Webhooks) set the URL to `https://YOURSITE/wp-json/bitlade-pay/v1/webhook` and copy the webhook secret into the plugin's **Webhook secret** field.
 4. Place a test order, simulate payment from the dashboard. Order states: pending → on-hold (confirming/underpaid) → processing/completed (paid/overpaid); failed (expired/canceled). Settlement, late payments and refunds become order notes.
 5. Untick Test mode to go live. Supports HPOS and block checkout; the site must be reachable over HTTPS.
 
